@@ -1,0 +1,12 @@
+# Normalise les fins de ligne en LF (format Linux) pour toute l'équipe.
+# Évite les fichiers « modifiés » sans raison quand quelqu'un passe par Windows.
+* text=auto eol=lf
+
+# Scripts shell : toujours LF, sinon ils ne s'exécutent pas sous Linux
+*.sh text eol=lf
+
+# Fichiers binaires : ne jamais toucher aux fins de ligne
+*.png binary
+*.jpg binary
+*.parquet binary
+*.zip binary
