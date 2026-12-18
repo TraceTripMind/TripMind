@@ -38,11 +38,13 @@ ait les mêmes versions.
 | [3](#3-identité-git) | Identité Git | Relier ses commits à son profil GitHub |
 | [4](#4-clé-ssh) | Clé SSH | Se connecter à GitHub sans mot de passe |
 | [5](#5-accès-au-dépôt-github) | Accès à l'organisation GitHub | Avoir le droit de lire et pousser du code |
-| [6](#6-docker) | Docker | Lancer les services du projet à l'identique |
-| [7](#7-uv-et-python) | uv + Python | Même Python et mêmes bibliothèques pour tous |
+| [6](#6-docker) | Docker | Lancer les services du projet |
+| [7](#7-uv-et-python) | uv + Python | Même Python et mêmes bibliothèques |
 | [8](#8-vs-code) | VS Code | Éditeur relié à WSL, extensions communes |
-| [9](#9-cloner-le-projet) | Cloner le projet | Récupérer le code au bon endroit |
+| [9](#9-cloner-le-projet) | Cloner le projet | Récupérer le code |
 | [10](#10-vérifier-son-poste) | Vérifier | Contrôler automatiquement que tout est prêt |
+| [11](#11-installer-les-dépendances-du-projet) | Dépendances du projet | Mêmes outils Python |
+| [12](#12-vérifier-son-code-avant-de-pousser) | Ruff, pytest et la CI | Vérifier son code |
 
 ---
 
@@ -299,6 +301,27 @@ Il **ne modifie rien** : chaque ligne `[KO]` indique la commande à lancer pour 
 
 **0 à corriger = poste prêt.**
 
+## 11. Installer les dépendances du projet
+
+**Pourquoi :** uv lit `uv.lock` et installe exactement les mêmes versions d'outils pour tout le monde.
+
+```bash
+cd ~/liora/TripMind
+uv sync
+```
+
+---
+
+## 12. Vérifier son code avant de pousser
+
+**Pourquoi :** ce sont les mêmes contrôles que la CI. Les lancer avant de pousser évite une Pull Request défaillant.
+
+```bash
+uv run ruff check .        # erreurs et style du code
+uv run ruff check --fix .  # corrige automatiquement ce qui peut l'être
+uv run pytest              # lance les tests
+```
+
 ---
 
 ## Garder son poste à jour
@@ -306,7 +329,7 @@ Il **ne modifie rien** : chaque ligne `[KO]` indique la commande à lancer pour 
 ```bash
 sudo apt update && sudo apt upgrade -y    # Ubuntu
 uv self update                            # uv
-cd ~/liora/TripMind && git switch main && git pull                # projet
+cd ~/liora/TripMind && git switch main && git pull && uv sync   # projet
 ```
 
 Docker Desktop se met à jour depuis son icône sous Windows.
