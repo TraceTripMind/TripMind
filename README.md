@@ -34,14 +34,14 @@ transformations, orchestration, API. Chaque étape mettra ce README à jour.
 
 ## Conventions
 
-- `main` est protégée : toute modification passe par une Pull Request relue.
+- `main` est protégée : toute modification passe par une Pull Request.
 - Une branche par tâche : `feat/…`, `fix/…`, `docs/…`, `chore/…`.
 - Commits au format Conventional Commits : `feat:`, `fix:`, `docs:`, `chore:`, `test:`.
 
 ## Équipe
 
-| Membre | Rôle principal |
-| --- | --- |
-| Samy Bouhassoune | À définir |
-| Membre 2 | À définir |
-| Membre 3 | À définir |
+| Membre |
+| --- |
+| Samy |
+| Paul |
+| Aby  |
