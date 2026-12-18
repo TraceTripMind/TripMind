@@ -45,6 +45,7 @@ ait les mêmes versions.
 | [10](#10-vérifier-son-poste) | Vérifier | Contrôler automatiquement que tout est prêt |
 | [11](#11-installer-les-dépendances-du-projet) | Dépendances du projet | Mêmes outils Python |
 | [12](#12-vérifier-son-code-avant-de-pousser) | Ruff, pytest et la CI | Vérifier son code |
+| [13](#13-lancer-la-base-de-données) | Base PostgreSQL/PostGIS | Base de données |
 
 ---
 
@@ -301,6 +302,9 @@ Il **ne modifie rien** : chaque ligne `[KO]` indique la commande à lancer pour 
 
 **0 à corriger = poste prêt.**
 
+---
+
+
 ## 11. Installer les dépendances du projet
 
 **Pourquoi :** uv lit `uv.lock` et installe exactement les mêmes versions d'outils pour tout le monde.
@@ -321,6 +325,35 @@ uv run ruff check .        # erreurs et style du code
 uv run ruff check --fix .  # corrige automatiquement ce qui peut l'être
 uv run pytest              # lance les tests
 ```
+
+---
+
+
+## 13. Lancer la base de données
+
+**Pourquoi :** le projet utilise PostgreSQL avec l'extension PostGIS (calculs géographiques).
+Docker Compose lance la même version pour tout le monde, sans rien installer sur son poste.
+
+**Première fois : créer son fichier de configuration**
+
+```bash
+cp .env.example .env
+```
+
+Ouvrir `.env` et changer `POSTGRES_PASSWORD`. Ce fichier contient tes valeurs personnelles :
+il est ignoré par Git et ne doit **jamais** être commité.
+
+**Lancer, vérifier, arrêter** (Docker Desktop doit être ouvert)
+
+```bash
+docker compose up -d      # démarre la base en arrière-plan
+docker compose ps         # attendre le statut (healthy)
+docker compose exec db psql -U tripmind -d tripmind -c "SELECT PostGIS_Version();"
+docker compose down       # arrête la base (les données sont conservées)
+```
+
+**Se connecter depuis VS Code ou Python :** `localhost`, port `5432` (ou la valeur de
+`POSTGRES_PORT` dans `.env`), utilisateur, mot de passe et base indiqués dans `.env`.
 
 ---
 
