@@ -1,6 +1,11 @@
 {
   // Réglages partagés par l'équipe pour ce projet uniquement.
-
+  "files.exclude": {
+    "**/.venv": true,
+    "**/.pytest_cache": true,
+    "**/.ruff_cache": true,
+    "**/__pycache__": true
+  },
   // Python : utiliser l'environnement créé par uv
   "python.defaultInterpreterPath": "${workspaceFolder}/.venv/bin/python",
 
